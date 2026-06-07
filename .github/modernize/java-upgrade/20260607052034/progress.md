@@ -22,24 +22,24 @@
     - Result: ✅ JDK 25.0.2 confirmed available
     - Notes: No installation needed — JDK 25 already present
   - **Deferred Work**: None
-  - **Commit**: 
+  - **Commit**: 3602720 - Step 1: Setup Environment - Compile: N/A
 
 - **Step 2: Setup Baseline**
-  - **Status**: 🔘 Not Started
-  - **Changes Made**: 
+  - **Status**: ⏭️ Skipped
+  - **Changes Made**: None — skipped
   - **Review Code Changes**:
-    - Sufficiency: 
-    - Necessity: 
-      - Functional Behavior: 
-      - Security Controls: 
+    - Sufficiency: N/A
+    - Necessity: N/A
+      - Functional Behavior: N/A
+      - Security Controls: N/A
   - **Verification**:
-    - Command: 
-    - JDK: 
-    - Build tool: 
-    - Result: 
-    - Notes: 
-  - **Deferred Work**: 
-  - **Commit**: 
+    - Command: N/A
+    - JDK: N/A
+    - Build tool: N/A
+    - Result: Skipped — JDK 21 not available on system
+    - Notes: Baseline cannot be established without JDK 21
+  - **Deferred Work**: None
+  - **Commit**: N/A (skip)
 
 - **Step 3: Upgrade Java Version to 25**
   - **Status**: 🔘 Not Started
