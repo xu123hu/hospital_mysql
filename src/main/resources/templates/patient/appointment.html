@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>选择科室 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-building"></i> 选择就诊科室</h2>
+    <div class="row g-3 mt-3">
+        <div class="col-md-4" th:each="d : ${departments}">
+            <a th:href="@{/patient/appointment/doctors(deptId=${d.deptId})}" class="text-decoration-none">
+                <div class="card shadow-sm h-100"><div class="card-body text-center py-4">
+                    <i class="bi bi-building display-4 text-primary"></i>
+                    <h5 th:text="${d.deptName}"></h5>
+                    <span class="badge bg-secondary" th:text="${d.deptType}"></span>
+                    <p class="text-muted mt-2 small" th:text="${d.description}"></p>
+                </div></div>
+            </a>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

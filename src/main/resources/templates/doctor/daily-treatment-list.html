@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>住院病人管理 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-clipboard2-pulse"></i> 住院病人管理</h2>
+    <table class="table table-striped">
+        <thead class="table-dark"><tr><th>档案号</th><th>病人</th><th>病房</th><th>床位</th><th>入院时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+        <tr th:each="r : ${records}">
+            <td th:text="${r.recordId}"></td><td th:text="${r.patient?.name}"></td>
+            <td th:text="${r.wardId}"></td><td th:text="${r.bedNo}"></td>
+            <td th:text="${#temporals.format(r.admissionTime, 'yyyy-MM-dd')}"></td>
+            <td><span th:class="${r.status == '在院'} ? 'badge bg-success' : 'badge bg-secondary'" th:text="${r.status}"></span></td>
+            <td><a th:href="@{/doctor/daily-treatment/{id}(id=${r.recordId})}" class="btn btn-sm btn-primary">诊疗记录</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(records)}"><td colspan="7" class="text-center text-muted">暂无住院病人</td></tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

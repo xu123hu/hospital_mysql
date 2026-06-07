@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>诊疗记录 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-journal-medical"></i> 诊疗记录</h2>
+    <div th:if="${success}" class="alert alert-success"><span th:text="${success}"></span></div>
+    <div th:if="${error}" class="alert alert-danger"><span th:text="${error}"></span></div>
+    <div th:if="${record != null}" class="card mb-3"><div class="card-body">
+        <strong>病人：</strong><span th:text="${record.patient?.name}"></span> |
+        <strong>档案号：</strong><span th:text="${record.recordId}"></span> |
+        <strong>入院时间：</strong><span th:text="${#temporals.format(record.admissionTime, 'yyyy-MM-dd')}"></span>
+    </div></div>
+    <div class="card mb-4"><div class="card-header"><strong>新增诊疗记录</strong></div>
+    <div class="card-body">
+        <form th:action="@{/doctor/daily-treatment/save}" method="post">
+            <input type="hidden" name="recordId" th:value="${record?.recordId}">
+            <div class="mb-3"><label class="form-label">症状描述</label><textarea name="symptomDesc" class="form-control" rows="2" required></textarea></div>
+            <div class="mb-3"><label class="form-label">诊疗方案（含用药清单）</label><textarea name="treatmentPlan" class="form-control" rows="3" required></textarea></div>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-save"></i> 保存</button>
+        </form>
+    </div></div>
+    <h5>历史诊疗记录</h5>
+    <table class="table table-striped"><thead class="table-dark"><tr><th>时间</th><th>症状</th><th>诊疗方案</th></tr></thead>
+    <tbody>
+    <tr th:each="t : ${treatments}">
+        <td th:text="${#temporals.format(t.recordTime, 'MM-dd HH:mm')}"></td>
+        <td th:text="${t.symptomDesc}"></td><td th:text="${t.treatmentPlan}"></td>
+    </tr>
+    </tbody></table>
+    <a href="/doctor/daily-treatment" class="btn btn-secondary">返回</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

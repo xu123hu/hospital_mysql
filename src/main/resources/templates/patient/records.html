@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>就诊记录 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-file-medical"></i> 我的就诊记录</h2>
+    <div th:if="${success}" class="alert alert-success"><span th:text="${success}"></span></div>
+    <table class="table table-striped">
+        <thead class="table-dark"><tr><th>挂号单号</th><th>科室</th><th>医生</th><th>时间</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr th:each="r : ${registrations}">
+            <td th:text="${r.registrationId}"></td><td th:text="${r.department?.deptName}"></td>
+            <td th:text="${r.doctor?.name}"></td>
+            <td th:text="${#temporals.format(r.registrationTime, 'yyyy-MM-dd HH:mm')}"></td>
+            <td><span th:class="${r.status == '已挂号'} ? 'badge bg-warning' : 'badge bg-success'" th:text="${r.status}"></span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(registrations)}"><td colspan="5" class="text-center text-muted">暂无就诊记录</td></tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

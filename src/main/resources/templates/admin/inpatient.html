@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>住院管理 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-clipboard2-pulse"></i> 住院管理</h2>
+    <div th:if="${success}" class="alert alert-success"><span th:text="${success}"></span></div>
+    <div th:if="${error}" class="alert alert-danger"><span th:text="${error}"></span></div>
+    <div class="card mb-4">
+        <div class="card-header"><strong>办理住院</strong></div>
+        <div class="card-body">
+            <form th:action="@{/admin/inpatient/admit}" method="post" class="row g-2">
+                <div class="col-md-2"><input name="patientId" class="form-control" placeholder="病人编号" required></div>
+                <div class="col-md-2"><select name="doctorId" class="form-select" required><option value="">主治医生</option><option th:each="d : ${doctors}" th:value="${d.doctorId}" th:text="${d.name}"></option></select></div>
+                <div class="col-md-2"><select name="wardId" class="form-select" required><option value="">病房</option><option th:each="w : ${wards}" th:value="${w.wardId}" th:text="${w.wardId}"></option></select></div>
+                <div class="col-md-1"><input name="bedNo" class="form-control" placeholder="床位" required></div>
+                <div class="col-md-2"><select name="deptId" class="form-select" required><option value="">住院科室</option><option th:each="d : ${departments}" th:value="${d.deptId}" th:text="${d.deptName}"></option></select></div>
+                <div class="col-md-2"><input name="prepaidAmount" class="form-control" placeholder="预缴金额" type="number" step="0.01" required></div>
+                <div class="col-md-1"><button class="btn btn-success w-100" type="submit">入院</button></div>
+            </form>
+        </div>
+    </div>
+    <h4>在院病人</h4>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark"><tr><th>档案号</th><th>病人</th><th>主治医生</th><th>病房</th><th>床位</th><th>入院时间</th><th>预缴</th><th>操作</th></tr></thead>
+        <tbody>
+        <tr th:each="r : ${activeRecords}">
+            <td th:text="${r.recordId}"></td><td th:text="${r.patient?.name}"></td><td th:text="${r.doctor?.name}"></td>
+            <td th:text="${r.wardId}"></td><td th:text="${r.bedNo}"></td>
+            <td th:text="${#temporals.format(r.admissionTime, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${r.prepaidAmount}"></td>
+            <td><a th:href="@{/admin/inpatient/discharge/{id}(id=${r.recordId})}" class="btn btn-sm btn-warning" onclick="return confirm('确定出院？')">出院</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>医生管理 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-people"></i> 医生管理</h2>
+    <div th:if="${success}" class="alert alert-success"><span th:text="${success}"></span></div>
+    <div th:if="${error}" class="alert alert-danger"><span th:text="${error}"></span></div>
+    <div class="card mb-4">
+        <div class="card-header"><strong>添加医生</strong></div>
+        <div class="card-body">
+            <form th:action="@{/admin/doctors/add}" method="post" class="row g-2">
+                <div class="col-md-2"><input name="doctorId" class="form-control" placeholder="医生编号" required></div>
+                <div class="col-md-2"><input name="name" class="form-control" placeholder="姓名" required></div>
+                <div class="col-md-1"><select name="gender" class="form-select" required><option value="男">男</option><option value="女">女</option></select></div>
+                <div class="col-md-2"><select name="title" class="form-select" required><option value="主任医师">主任医师</option><option value="副主任医师">副主任医师</option><option value="主治医师">主治医师</option><option value="住院医师">住院医师</option></select></div>
+                <div class="col-md-1"><input name="phone" class="form-control" placeholder="电话"></div>
+                <div class="col-md-2"><select name="deptId" class="form-select" required><option value="">选择科室</option><option th:each="d : ${departments}" th:value="${d.deptId}" th:text="${d.deptName}"></option></select></div>
+                <div class="col-md-1"><input name="consultationFee" class="form-control" placeholder="诊疗费" type="number" step="0.01" required></div>
+                <div class="col-md-1"><button class="btn btn-primary w-100" type="submit"><i class="bi bi-plus-lg"></i></button></div>
+            </form>
+        </div>
+    </div>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark"><tr><th>编号</th><th>姓名</th><th>性别</th><th>职称</th><th>电话</th><th>科室</th><th>诊疗费</th><th>操作</th></tr></thead>
+        <tbody>
+        <tr th:each="doc : ${doctors}">
+            <td th:text="${doc.doctorId}"></td><td th:text="${doc.name}"></td><td th:text="${doc.gender}"></td>
+            <td th:text="${doc.title}"></td><td th:text="${doc.phone}"></td>
+            <td th:text="${doc.department?.deptName}"></td><td th:text="${doc.consultationFee}"></td>
+            <td><a th:href="@{/admin/doctors/delete/{id}(id=${doc.doctorId})}" class="btn btn-sm btn-danger" onclick="return confirm('确定删除？')"><i class="bi bi-trash"></i></a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

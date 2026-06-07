@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>选择医生 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-person-badge"></i> 选择医生</h2>
+    <table class="table table-striped">
+        <thead class="table-dark"><tr><th>医生</th><th>职称</th><th>诊疗费</th><th>操作</th></tr></thead>
+        <tbody>
+        <tr th:each="doc : ${doctors}">
+            <td th:text="${doc.name}"></td><td th:text="${doc.title}"></td><td th:text="${doc.consultationFee} + '元'"></td>
+            <td><a th:href="@{/patient/appointment/confirm(doctorId=${doc.doctorId}, deptId=${deptId})}" class="btn btn-sm btn-success">确认挂号</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(doctors)}"><td colspan="4" class="text-center text-muted">该科室暂无医生</td></tr>
+        </tbody>
+    </table>
+    <a href="/patient/appointment" class="btn btn-secondary">返回选择科室</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

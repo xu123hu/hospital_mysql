@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>待诊病人 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-people"></i> 待诊病人</h2>
+    <div th:if="${success}" class="alert alert-success"><span th:text="${success}"></span></div>
+    <div th:if="${error}" class="alert alert-danger"><span th:text="${error}"></span></div>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark"><tr><th>挂号单号</th><th>病人</th><th>科室</th><th>挂号时间</th><th>操作</th></tr></thead>
+        <tbody>
+        <tr th:each="r : ${registrations}">
+            <td th:text="${r.registrationId}"></td><td th:text="${r.patient?.name}"></td>
+            <td th:text="${r.department?.deptName}"></td>
+            <td th:text="${#temporals.format(r.registrationTime, 'MM-dd HH:mm')}"></td>
+            <td><a th:href="@{/doctor/prescription/{id}(id=${r.registrationId})}" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i> 开处方</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(registrations)}"><td colspan="5" class="text-center text-muted">暂无待诊病人</td></tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

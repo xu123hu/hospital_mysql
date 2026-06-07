@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>我的排班 - HMIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<div class="container py-4">
+    <h2><i class="bi bi-calendar-check"></i> 我的排班</h2>
+    <div th:if="${success}" class="alert alert-success"><span th:text="${success}"></span></div>
+    <table class="table table-striped">
+        <thead class="table-dark"><tr><th>日期</th><th>时段</th><th>类型</th></tr></thead>
+        <tbody>
+        <tr th:each="s : ${schedules}">
+            <td th:text="${s.scheduleDate}"></td><td th:text="${s.timeSlot}"></td><td th:text="${s.scheduleType}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(schedules)}"><td colspan="3" class="text-center text-muted">暂无排班记录</td></tr>
+        </tbody>
+    </table>
+    <a href="/doctor/patients" class="btn btn-success"><i class="bi bi-people"></i> 接诊病人</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
